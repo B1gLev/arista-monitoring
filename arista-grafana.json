@@ -1,0 +1,161 @@
+{
+  "editable": true,
+  "panels": [
+    {
+      "collapsed": false,
+      "gridPos": { "h": 1, "w": 24, "x": 0, "y": 0 },
+      "id": 10,
+      "title": "Aggregated Traffic",
+      "type": "row"
+    },
+    {
+      "datasource": "$DS_PROMETHEUS",
+      "fill": 2,
+      "gridPos": { "h": 12, "w": 24, "x": 0, "y": 1 },
+      "id": 11,
+      "legend": { "alignAsTable": true, "rightSide": true, "show": true, "values": true, "current": true, "max": true, "min": true },
+      "lines": true,
+      "linewidth": 2,
+      "nullPointMode": "connected",
+      "points": false,
+      "seriesOverrides": [
+        { "alias": "/.* Out/", "transform": "negative-Y" },
+        { "alias": "/.* packets .*/", "yaxis": 2 },
+        { "alias": "Octets bytes in", "color": "#73BF69" },
+        { "alias": "Octets bytes out", "color": "#F2CC0C" },
+        { "alias": "/.*Errors.*/", "color": "#F2495C" },
+        { "alias": "/.*Discards.*/", "color": "#FF9830" }
+      ],
+      "targets": [
+        { "expr": "sum(rate(ifInDiscards{instance=~\"$device.*\"}[2m]))", "legendFormat": "Discards bytes in", "refId": "A" },
+        { "expr": "sum(rate(ifInErrors{instance=~\"$device.*\"}[2m]))", "legendFormat": "Errors bytes in", "refId": "B" },
+        { "expr": "sum(rate(ifHCInOctets{instance=~\"$device.*\"}[2m]) * 8)", "legendFormat": "Octets bytes in", "refId": "C" },
+        { "expr": "sum(rate(ifOutDiscards{instance=~\"$device.*\"}[2m]))", "legendFormat": "Discards bytes out", "refId": "D" },
+        { "expr": "sum(rate(ifOutErrors{instance=~\"$device.*\"}[2m]))", "legendFormat": "Errors bytes out", "refId": "E" },
+        { "expr": "sum(rate(ifHCOutOctets{instance=~\"$device.*\"}[2m]) * 8)", "legendFormat": "Octets bytes out", "refId": "F" },
+        { "expr": "sum(rate(ifHCInBroadcastPkts{instance=~\"$device.*\"}[2m]))", "legendFormat": "Broadcast packets in", "refId": "G" },
+        { "expr": "sum(rate(ifHCInMulticastPkts{instance=~\"$device.*\"}[2m]))", "legendFormat": "Multicast packets in", "refId": "H" },
+        { "expr": "sum(rate(ifHCInUcastPkts{instance=~\"$device.*\"}[2m]))", "legendFormat": "Ucast packets in", "refId": "I" },
+        { "expr": "sum(rate(ifHCOutBroadcastPkts{instance=~\"$device.*\"}[2m]))", "legendFormat": "Broadcast packets out", "refId": "J" },
+        { "expr": "sum(rate(ifHCOutMulticastPkts{instance=~\"$device.*\"}[2m]))", "legendFormat": "Multicast packets out", "refId": "K" },
+        { "expr": "sum(rate(ifHCOutUcastPkts{instance=~\"$device.*\"}[2m]))", "legendFormat": "Ucast packets out", "refId": "L" }
+      ],
+      "title": "Aggregated Throughput & Statistics",
+      "tooltip": { "shared": true, "sort": 2 },
+      "type": "graph",
+      "yaxes": [
+        { "format": "bps", "label": "Bits/sec", "show": true },
+        { "format": "pps", "label": "Packets/sec", "show": true }
+      ]
+    },
+    {
+      "collapsed": false,
+      "gridPos": { "h": 1, "w": 24, "x": 0, "y": 13 },
+      "id": 20,
+      "title": "Traffic by Interface (Inbound)",
+      "type": "row"
+    },
+    {
+      "datasource": "$DS_PROMETHEUS",
+      "fill": 1,
+      "stack": true,
+      "gridPos": { "h": 10, "w": 12, "x": 0, "y": 14 },
+      "id": 21,
+      "legend": { "show": true, "alignAsTable": false },
+      "lines": true,
+      "points": false,
+      "targets": [
+        { "expr": "sum(rate(ifHCInUcastPkts{instance=~\"$device.*\"}[2m])) by (ifName)", "legendFormat": "{{ifName}} In", "refId": "A" }
+      ],
+      "type": "graph",
+      "yaxes": [ { "format": "pps", "label": "Packets/sec", "show": true }, { "format": "short", "show": false } ]
+    },
+    {
+      "datasource": "$DS_PROMETHEUS",
+      "fill": 1,
+      "stack": true,
+      "gridPos": { "h": 10, "w": 12, "x": 12, "y": 14 },
+      "id": 22,
+      "legend": { "show": true, "alignAsTable": false },
+      "lines": true,
+      "points": false,
+      "targets": [
+        { "expr": "sum(rate(ifHCInOctets{instance=~\"$device.*\"}[2m]) * 8) by (ifName)", "legendFormat": "{{ifName}} In", "refId": "A" }
+      ],
+      "type": "graph",
+      "yaxes": [ { "format": "bps", "label": "Bit/sec", "show": true }, { "format": "short", "show": false } ]
+    },
+    {
+      "collapsed": false,
+      "gridPos": { "h": 1, "w": 24, "x": 0, "y": 24 },
+      "id": 40,
+      "title": "Traffic by Interface (Outbound)",
+      "type": "row"
+    },
+    {
+      "datasource": "$DS_PROMETHEUS",
+      "fill": 1,
+      "stack": true,
+      "gridPos": { "h": 10, "w": 12, "x": 0, "y": 25 },
+      "id": 41,
+      "legend": { "show": true, "alignAsTable": false },
+      "lines": true,
+      "points": false,
+      "seriesOverrides": [{ "alias": "/.*/", "transform": "negative-Y" }],
+      "targets": [
+        { "expr": "sum(rate(ifHCOutUcastPkts{instance=~\"$device.*\"}[2m])) by (ifName)", "legendFormat": "{{ifName}} Out", "refId": "A" }
+      ],
+      "type": "graph",
+      "yaxes": [ { "format": "pps", "label": "Packets/sec", "show": true }, { "format": "short", "show": false } ]
+    },
+    {
+      "datasource": "$DS_PROMETHEUS",
+      "fill": 1,
+      "stack": true,
+      "gridPos": { "h": 10, "w": 12, "x": 12, "y": 25 },
+      "id": 42,
+      "legend": { "show": true, "alignAsTable": false },
+      "lines": true,
+      "points": false,
+      "seriesOverrides": [{ "alias": "/.*/", "transform": "negative-Y" }],
+      "targets": [
+        { "expr": "sum(rate(ifHCOutOctets{instance=~\"$device.*\"}[2m]) * 8) by (ifName)", "legendFormat": "{{ifName}} Out", "refId": "A" }
+      ],
+      "type": "graph",
+      "yaxes": [ { "format": "bps", "label": "Bit/sec", "show": true }, { "format": "short", "show": false } ]
+    },
+    {
+      "collapsed": false,
+      "gridPos": { "h": 1, "w": 24, "x": 0, "y": 35 },
+      "id": 30,
+      "title": "CPU & Hardware",
+      "type": "row"
+    },
+    {
+      "datasource": "$DS_PROMETHEUS",
+      "gridPos": { "h": 8, "w": 24, "x": 0, "y": 36 },
+      "id": 31,
+      "legend": { "show": true, "alignAsTable": false, "current": true },
+      "lines": true,
+      "points": false,
+      "linewidth": 2,
+      "targets": [
+        { "expr": "sum(hrProcessorLoad{instance=~\"$device.*\"}) by (hrDeviceIndex)", "legendFormat": "Core {{hrDeviceIndex}}", "refId": "A" }
+      ],
+      "title": "CPU Load per Core",
+      "type": "graph",
+      "yaxes": [ { "format": "percent", "max": 100, "min": 0, "show": true }, { "format": "short", "show": false } ]
+    }
+  ],
+  "schemaVersion": 16,
+  "style": "dark",
+  "templating": {
+    "list": [
+      { "name": "DS_PROMETHEUS", "query": "prometheus", "refresh": 1, "type": "datasource" },
+      { "datasource": "$DS_PROMETHEUS", "label": "Device IP", "name": "device", "query": "label_values(up{job=~\".*snmp.*\"}, instance)", "refresh": 2, "type": "query" }
+    ]
+  },
+  "title": "Arista Switch Monitoring",
+  "uid": "arista-switch-monitor",
+  "version": 1
+}
